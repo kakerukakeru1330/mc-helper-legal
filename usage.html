@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to use / 使い方 — Minecraft Helper Bot</title>
+<style>
+:root{--fg:#1f2328;--muted:#656d76;--bg:#fff;--card:#f6f8fa;--border:#d0d7de;--accent:#1f6feb;--green:#1a7f37;--blue:#0969da;--purple:#8250df}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);line-height:1.75;
+font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Kaku Gothic ProN","Noto Sans JP",Meiryo,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:40px 20px 80px}
+h1{font-size:1.7rem;margin:0 0 4px}
+h2{font-size:1.25rem;margin:38px 0 12px;padding-top:16px;border-top:1px solid var(--border)}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.muted{color:var(--muted)}
+.jp{color:var(--muted);font-size:.95em}
+.lead{font-size:1.05rem}
+.nav{font-size:.95rem;margin-bottom:8px}
+ul{padding-left:1.25em}li{margin:10px 0}
+code{background:var(--card);border:1px solid var(--border);border-radius:6px;padding:1px 6px;font-size:.9em}
+pre{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px 16px;overflow:auto;font-size:.9em;line-height:1.6}
+pre code{background:none;border:none;padding:0}
+.meta{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:12px 18px;margin:18px 0}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:.94rem}
+th,td{border:1px solid var(--border);padding:8px 11px;text-align:left;vertical-align:top}
+th{background:var(--card);font-weight:600}
+td .jp{display:block;margin-top:2px}
+.tier{display:inline-block;font-size:.82em;font-weight:700;padding:1px 9px;border-radius:999px;border:1px solid var(--border)}
+.t-basic{color:var(--green);border-color:var(--green)}
+.t-pro{color:var(--blue);border-color:var(--blue)}
+.t-ultra{color:var(--purple);border-color:var(--purple)}
+.cols{display:flex;gap:16px;flex-wrap:wrap}
+.cols > div{flex:1 1 300px}
+.cols h3{font-size:.95rem;margin:0 0 6px;color:var(--muted)}
+footer{margin-top:48px;color:var(--muted);font-size:.85rem;border-top:1px solid var(--border);padding-top:16px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="nav"><a href="./index.html">← Home</a> · <a href="./privacy.html">Privacy / プライバシー</a> · <a href="./terms.html">Terms / 利用規約</a></div>
+
+<h1>How to use / 使い方ガイド</h1>
+<p class="lead">A command-driven Minecraft helper bot you summon from Discord. It logs into your server and does the work for you — chopping wood, gathering materials, crafting, building, and more.</p>
+<p class="jp">Discord から召喚する、コマンド型の Minecraft お手伝いボットです。あなたのサーバーにログインして、木こり・素材集め・クラフト・建築などを代わりにこなします。</p>
+
+<h2>⚡ Get started in 3 steps / 3ステップではじめる</h2>
+<ul>
+<li><strong>1. Summon it</strong> — type <code>/summon server:play.example.com name:Helper</code> in Discord.<br>
+<span class="jp">召喚する — Discord で <code>/summon server:play.example.com name:Helper</code> と打ちます。</span></li>
+<li><strong>2. Hand it gear</strong> — in-game, give the bot equipment (tools/armor). On Pro/Ultra, give it a chest too.<br>
+<span class="jp">道具を渡す — ゲーム内でボットに装備（ツール・防具）を手渡します。Pro/Ultra ならチェストも。</span></li>
+<li><strong>3. Talk to it</strong> — use commands like <code>/chop</code>, or describe what you want with <code>/do</code>.<br>
+<span class="jp">話しかける — <code>/chop</code> などのコマンド、または <code>/do</code> に自由文で指示するだけ。</span></li>
+</ul>
+<p class="muted">ℹ️ Use <code>/help</code> anytime for how-to, and <code>/plans</code> to see plans. / いつでも <code>/help</code> で使い方、<code>/plans</code> でプランを確認できます。</p>
+
+<h2>🤖 Summoning / 召喚する（/summon）</h2>
+<table>
+<tr><th>Option</th><th>Required</th><th>Description / 説明</th></tr>
+<tr><td><code>server</code></td><td>✅</td><td>Server address, as <code>host</code> or <code>host:port</code><span class="jp">サーバーアドレス（<code>host</code> または <code>host:port</code>）</span></td></tr>
+<tr><td><code>name</code></td><td>✅</td><td>Bot name (on offline servers this becomes its in-game name)<span class="jp">ボット名（オフライン鯖ではそのままゲーム内名）</span></td></tr>
+<tr><td><code>port</code></td><td></td><td>Port (default 25565). Not needed if you put <code>:port</code> in <code>server</code><span class="jp">ポート番号（既定 25565）。<code>server</code> に <code>:port</code> を付けたら不要</span></td></tr>
+<tr><td><code>player</code></td><td></td><td>Your in-game name for it to follow<span class="jp">追従する「あなたのMC名」</span></td></tr>
+<tr><td><code>auth</code></td><td></td><td>Account type (default <code>offline</code>)<span class="jp">アカウント種別（既定 <code>offline</code>）</span></td></tr>
+</table>
+
+<p><strong>Server requirements / サーバーの条件</strong></p>
+<ul>
+<li>The bot can only join a server that is <strong>reachable from the internet</strong> — a VPS / hosted server, or a home server with the port forwarded. LAN-only addresses (<code>localhost</code>, <code>192.168.x.x</code>), single-player "Open to LAN", and Realms cannot be joined.<br>
+<span class="jp">外部から接続できるサーバー（VPS・レンタル鯖、またはポート開放した自宅鯖）にしか入れません。LAN内専用アドレス・「LANに公開」・Realms は不可。</span></li>
+<li><strong>Online or offline mode both work</strong>, as long as it's publicly reachable. Supported versions: <strong>up to 1.21.11</strong>.<br>
+<span class="jp">公開さえされていれば online / offline どちらでもOK。対応バージョンは〜1.21.11。</span></li>
+</ul>
+
+<p><strong>Premium (online-mode) servers / 正規サーバー</strong></p>
+<p>Pick <code>auth:microsoft</code> and you'll receive sign-in instructions (a link + code), visible only to you. You sign in with your own Microsoft account — <strong>we never see your password</strong> — and only need to do it once (the token is cached securely).</p>
+<p class="jp"><code>auth:microsoft</code> を選ぶと、サインイン手順（リンクとコード）があなただけに届きます。ご自身の Microsoft アカウントでサインインします（パスワードは運営からは見えません）。一度だけでOK（トークンを安全にキャッシュ）。</p>
+
+<h2>🛠 What it can do / できること</h2>
+<p class="muted">Besides slash commands, you can ask for the same things via <code>/do &lt;free text&gt;</code> or in-game chat. / スラッシュコマンドのほか、<code>/do</code> やゲーム内チャットでも同じことを指示できます。</p>
+
+<p><span class="tier t-basic">Basic</span> Available on the free plan / 無料プランでも使える</p>
+<table>
+<tr><th>Command</th><th>What it does / できること</th><th>Options / オプション</th></tr>
+<tr><td><code>/chop</code></td><td>Chop wood (logs)<span class="jp">木（原木）を伐採</span></td><td><code>block</code> (oak_log), <code>count</code> (16)</td></tr>
+<tr><td><code>/fetch</code></td><td>Go gather a material and bring it back<span class="jp">資材を集めて持ち帰る</span></td><td><code>block</code> (required), <code>count</code> (16)</td></tr>
+<tr><td><code>/follow</code></td><td>Follow, carry drops, guard you (until <code>/stop</code>)<span class="jp">追従・荷物持ち・護衛（<code>/stop</code> まで）</span></td><td>—</td></tr>
+<tr><td><code>/craft</code></td><td>Craft an item — <strong>auto-gathers materials</strong><span class="jp">アイテムをクラフト（<strong>材料も自動収集</strong>）</span></td><td><code>item</code> (required), <code>count</code> (1)</td></tr>
+</table>
+<p class="muted"><strong>/craft works even empty-handed.</strong> If materials are missing, it chops wood, bootstraps a wooden pickaxe, mines stone, then crafts. <br><span class="jp"><strong>/craft は手ぶらでもOK。</strong>材料が無ければ木を伐り、木のツルハシを作り、石を掘ってから組み立てます（例：何も持たずに「石ツール全部作って」）。</span></p>
+
+<p><span class="tier t-pro">Pro</span> <span class="tier t-ultra">Ultra</span> Paid plans only / 有料プラン限定</p>
+<table>
+<tr><th>Command</th><th>What it does / できること</th><th>Options / オプション</th></tr>
+<tr><td><code>/clear</code></td><td>Flatten an area<span class="jp">範囲を整地</span></td><td><code>size</code> (8, max 32)</td></tr>
+<tr><td><code>/farm</code></td><td>Harvest ripe crops and replant<span class="jp">作物を収穫して植え直す</span></td><td><code>rounds</code> (2)</td></tr>
+<tr><td><code>/mine</code></td><td>Dig down safely and mine stone/ores<span class="jp">安全に地下へ潜って石・鉱石を採掘</span></td><td><code>block</code> (stone), <code>count</code> (32), <code>depth</code> (10, max 16)</td></tr>
+<tr><td><code>/tidy</code></td><td>Put gathered items into your chest (chest required)<span class="jp">集めた物をチェストへ片付け（要チェスト）</span></td><td>—</td></tr>
+<tr><td><code>/pillar</code></td><td>Pillar straight up<span class="jp">真上へ縦積みで登る</span></td><td><code>height</code> (4, max 64)</td></tr>
+<tr><td><code>/light</code></td><td>Place torches to stop mob spawns<span class="jp">松明を置いて湧き潰し</span></td><td><code>radius</code> (6, max 16)</td></tr>
+<tr><td><code>/build</code></td><td>Build a <code>.litematic</code> blueprint from inventory<span class="jp">設計図(.litematic)を在庫から建築</span></td><td><code>file</code> (required)</td></tr>
+</table>
+
+<p><span class="tier">All plans</span> Utilities / どのプランでも使える</p>
+<table>
+<tr><th>Command</th><th>What it does / できること</th></tr>
+<tr><td><code>/give</code></td><td>Hand all gathered items to you<span class="jp">集めた物を全部あなたに手渡し</span></td></tr>
+<tr><td><code>/eat</code></td><td>Eat food to recover<span class="jp">ご飯を食べて回復</span></td></tr>
+<tr><td><code>/sleep</code></td><td>Sleep in a nearby bed<span class="jp">近くのベッドで寝る</span></td></tr>
+<tr><td><code>/stop</code></td><td>Stop the current task (safety control, always works)<span class="jp">今の作業を止める（安全装置・いつでも有効）</span></td></tr>
+<tr><td><code>/rescue</code></td><td>Unstick the bot if it gets stuck<span class="jp">スタックしたボットを救出</span></td></tr>
+<tr><td><code>/dismiss</code></td><td>Log the helper out (Ultra: use <code>name</code> to pick one)<span class="jp">ヘルパーをログアウト（Ultraは <code>name</code> で指定）</span></td></tr>
+<tr><td><code>/do</code></td><td>Command it in your own words<span class="jp">自由文で指示</span></td></tr>
+<tr><td><code>/plans</code></td><td>Show plans and upgrade<span class="jp">プラン確認・アップグレード</span></td></tr>
+<tr><td><code>/help</code></td><td>Show how to use<span class="jp">使い方を表示</span></td></tr>
+</table>
+
+<h2>💬 Commanding in plain language / 自由なことばで指示</h2>
+<p>Use <code>/do</code>, or just talk in in-game chat (in multiplayer, anyone can talk to it). If you ask for several things at once, it runs them in order.</p>
+<p class="jp"><code>/do</code> か、ゲーム内チャット（マルチでは話しかけるだけ）で自然な言葉が使えます。複数まとめて頼むと順番に実行します。</p>
+<div class="cols">
+<div><h3>English</h3>
+<pre><code>/do gear up
+/do chop 10 logs
+/do fetch 64 cobblestone
+/do craft a stone pickaxe
+/do make all the stone tools
+/do harvest the field
+/do mine some stone
+/do follow me
+/do clear here
+/do pillar up 5
+/do light up
+/do give me everything</code></pre></div>
+<div><h3>日本語</h3>
+<pre><code>/do 装備して
+/do 木を10本切って
+/do 丸石を64個集めて
+/do 石のツルハシ作って
+/do 石ツール全部作って
+/do 畑を収穫して
+/do 地下で石を集めて
+/do ついてきて
+/do ここを整地して
+/do 縦に5段積んで
+/do 松明置いて
+/do これ全部ちょうだい</code></pre></div>
+</div>
+<p class="muted">⚠️ clear / farm / mine / tidy / pillar / light / blueprint-build are <strong>Pro/Ultra</strong> features; on Basic you'll get a "not available on your plan" notice. <br><span class="jp">整地・農業・地下採掘・片付け・縦積み・湧き潰し・設計図建築は <strong>Pro/Ultra</strong> 機能です。Basic では「このプランでは使えません」と案内が出ます。</span></p>
+
+<h2>📦 Plans / プラン</h2>
+<table>
+<tr><th>&nbsp;</th><th><span class="tier t-basic">Basic</span> free / 無料</th><th><span class="tier t-pro">Pro</span></th><th><span class="tier t-ultra">Ultra</span></th></tr>
+<tr><td>Abilities<span class="jp">使える機能</span></td><td>chop / follow / fetch / craft</td><td><strong>all abilities</strong><span class="jp">全機能</span></td><td>everything in Pro<span class="jp">Pro の全機能</span></td></tr>
+<tr><td>Chest<span class="jp">チェスト連携</span></td><td>—</td><td>✅</td><td>✅</td></tr>
+<tr><td>Session length<span class="jp">連続稼働</span></td><td>30 min</td><td>2 hours</td><td>24 hours</td></tr>
+<tr><td>Bots at once<span class="jp">同時稼働数</span></td><td>1</td><td>1</td><td><strong>up to 2</strong></td></tr>
+<tr><td>Re-summon cooldown<span class="jp">再召喚クールダウン</span></td><td>2 min after logout<span class="jp">ログアウト後2分</span></td><td>none<span class="jp">なし</span></td><td>none<span class="jp">なし</span></td></tr>
+</table>
+<p class="muted">Run <code>/plans</code> to see your current plan and the purchase buttons. After buying, just <code>/summon</code> and the upgrade applies. / <code>/plans</code> で現在のプランと購入ボタンが出ます。購入後はそのまま <code>/summon</code> で反映されます。</p>
+
+<h2>🛡 Built-in safety / 安全のしくみ（自動）</h2>
+<ul>
+<li><strong>Auto-recovery</strong> — when health drops, it pauses and eats to recover; it only emergency-logs-out if it has no food and is in real danger.<br>
+<span class="jp">自動回復 — 体力が下がると作業を中断して食事・回復。食料が無く危険なときだけ緊急ログアウト。</span></li>
+<li><strong>Self-unstick</strong> — if stuck mid-task it digs out and carries on. <strong>Time limit</strong> — logs out at your plan's session length. <strong>Restart notice</strong> — if the operator restarts, you're told to <code>/summon</code> again.<br>
+<span class="jp">スタック救出 — 動けなくなると自動で脱出して続行。時間制限 — プランの稼働時間で自動ログアウト。再起動通知 — 運営が再起動したら案内が届くので再 <code>/summon</code>。</span></li>
+</ul>
+
+<h2>❓ Troubleshooting / 困ったとき（FAQ）</h2>
+<table>
+<tr><th>Symptom / 症状</th><th>Fix / 対処</th></tr>
+<tr><td>"No helper bot found"<span class="jp">ボットが見つかりません</span></td><td>Run <code>/summon</code> first.<span class="jp">まず <code>/summon</code> を。</span></td></tr>
+<tr><td>Can't reach the server<span class="jp">接続できない</span></td><td>Must be publicly reachable; check address/port (no LAN/Realms/single-player).<span class="jp">外部公開鯖か、アドレス／ポートを確認（LAN・Realms・シングル不可）。</span></td></tr>
+<tr><td>"version not supported"<span class="jp">バージョン未対応</span></td><td>Use a supported version (up to 1.21.11).<span class="jp">対応バージョン（〜1.21.11）で。</span></td></tr>
+<tr><td>"You're going too fast"<span class="jp">操作が早すぎます</span></td><td>Wait a moment and retry.<span class="jp">少し待って再実行。</span></td></tr>
+<tr><td>Can't re-summon on Basic<span class="jp">Basicで再召喚不可</span></td><td>You're in the 2-min cooldown; wait or upgrade.<span class="jp">2分クールダウン中。待つか Pro/Ultra へ。</span></td></tr>
+<tr><td>Craft "couldn't gather materials"<span class="jp">材料が集めきれない</span></td><td>It can't auto-gather with no wood/stone nearby — try near trees.<span class="jp">近くに木や石が無いと自動収集不可。木のある場所で。</span></td></tr>
+<tr><td><code>/build</code> stops partway<span class="jp">建築が途中で止まる</span></td><td>Big builds need multiple passes — send the same blueprint again.<span class="jp">大きい建物は数回に分かれる。同じ設計図でもう一度。</span></td></tr>
+</table>
+
+<footer>Contact / お問い合わせ: <a href="mailto:1330kakeru@gmail.com">1330kakeru@gmail.com</a> · Minecraft Helper Bot · Not affiliated with Mojang, Microsoft, or Discord.</footer>
+</div>
+</body>
+</html>
